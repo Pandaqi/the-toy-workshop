@@ -9,10 +9,10 @@ var velocity := 0.0
 var active := false
 var player_index := -1
 
-var MOVE_SPEED := Global.config.slider_move_speed
-var MOVE_SPEED_MULT_HOLD := Global.config.slider_move_speed_mult_hold
-var Y_BOUND_DIST_FROM_EDGE := Global.config.slider_y_dist_from_edge
-var VELOCITY_CHANGE_SPEED := Global.config.slider_smooth_change_delta
+var MOVE_SPEED := OneButton.config.slider_move_speed
+var MOVE_SPEED_MULT_HOLD := OneButton.config.slider_move_speed_mult_hold
+var Y_BOUND_DIST_FROM_EDGE := OneButton.config.slider_y_dist_from_edge
+var VELOCITY_CHANGE_SPEED := OneButton.config.slider_smooth_change_delta
 
 @export var auto_move_enabled := true
 @export var sprite : Sprite2D
@@ -71,8 +71,8 @@ func _on_quick_press() -> void:
 
 func switch_direction() -> void:
 	if audio_switch.playing: return
-	Global.tween.play_popup_tween(sprite, 0.1)
-	AudioManager.pitch_shift(audio_switch)
+	OneButton.tween.play_popup_tween(sprite, 0.1)
+	ObgAudioManager.pitch_shift(audio_switch)
 	audio_switch.play()
 	dir *= -1
 
@@ -91,14 +91,14 @@ func get_path_bounds() -> Dictionary[String,float]:
 	return { "min": Y_BOUND_DIST_FROM_EDGE*vp.y, "max": (1.0-Y_BOUND_DIST_FROM_EDGE)*vp.y }
 
 func auto_move(delta:float) -> void:
-	if fixed and not Global.config.move_fixed_sliders: return
+	if fixed and not OneButton.config.move_fixed_sliders: return
 	if not auto_move_enabled: return
 	
 	sprite_arrow.set_position(Vector2.DOWN * dir * 32)
 	sprite_arrow.set_rotation(0.5*PI if dir == 1 else -0.5*PI)
 	
 	var speed_target := get_target_speed()
-	if Global.config.slider_smooth_change_speed:
+	if OneButton.config.slider_smooth_change_speed:
 		velocity = lerpf(velocity, speed_target, delta * VELOCITY_CHANGE_SPEED)
 	else:
 		velocity = speed_target

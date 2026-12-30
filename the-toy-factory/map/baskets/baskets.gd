@@ -1,7 +1,7 @@
 extends Node2D
 class_name Baskets
 
-var NUM_BASKETS := Global.config.num_baskets
+var NUM_BASKETS := OneButton.config.num_baskets
 var baskets : Array[Basket]
 var score := 0.0
 var num_gifts_killed_since_last_delivery := 0
@@ -64,17 +64,17 @@ func change_score(ds:float) -> void:
 	score_changed.emit(score)
 
 func score_gift(g:Gift) -> void:
-	var val := Global.config.score_base
+	var val := OneButton.config.score_base
 	
 	var time_taken := (Time.get_ticks_msec() - g.time_appeared)/1000.0
-	var max_time_taken := Global.config.score_bonus_speed_max_duration
-	val += lerp(Global.config.score_bonus_speed, 0.0, time_taken/max_time_taken)
+	var max_time_taken := OneButton.config.score_bonus_speed_max_duration
+	val += lerp(OneButton.config.score_bonus_speed, 0.0, time_taken/max_time_taken)
 	
-	var max_gifts_killed := Global.config.score_bonus_fewer_gifts_max
-	val += lerp(Global.config.score_bonus_fewer_gifts_destroyed, 0.0, num_gifts_killed_since_last_delivery / float(max_gifts_killed))
+	var max_gifts_killed := OneButton.config.score_bonus_fewer_gifts_max
+	val += lerp(OneButton.config.score_bonus_fewer_gifts_destroyed, 0.0, num_gifts_killed_since_last_delivery / float(max_gifts_killed))
 	
-	var size_base := Global.config.gift_size_base
-	var rand := Global.config.gift_size_randomness
+	var size_base := OneButton.config.gift_size_base
+	var rand := OneButton.config.gift_size_randomness
 	var min_size := size_base - rand
 	var max_size := size_base + rand
 	var size_multiplier := lerpf(0.75, 1.333, (g.radius - min_size) / (max_size - min_size))
@@ -85,9 +85,9 @@ func score_gift(g:Gift) -> void:
 
 func _on_gift_killed(g:Gift) -> void:
 	if g.was_delivered: return
-	if not Global.config.lose_points_for_failed_gifts: return
+	if not OneButton.config.lose_points_for_failed_gifts: return
 	
-	var score_penalty := Global.config.score_penalty_failed
+	var score_penalty := OneButton.config.score_penalty_failed
 	change_score(score_penalty)
 	num_gifts_killed_since_last_delivery += 1
 
