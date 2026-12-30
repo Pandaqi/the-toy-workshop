@@ -4,7 +4,7 @@ class_name UI
 @export var baskets : Baskets
 @export var gifts : Gifts
 @export var audio_victory : AudioStreamPlayer
-@export var game_over_menu : GameOverMenu
+@export var game_over_menu : ObgGameOverMenu
 @export var game_over_data : GameOverData
 var game_over := false
 

@@ -18,9 +18,9 @@ func _ready() -> void:
 
 func _on_timer_timeout() -> void:
 	var player_count := sliders.get_all_with_player().size()
-	var factor := Global.config.num_gifts_on_screen_factor
-	var min_gifts := floori(Global.config.min_gifts_on_screen * factor)
-	var max_gifts := floori( maxi(Global.config.max_gifts_on_screen_per_player * player_count, Global.config.max_gifts_on_screen_default) * factor )
+	var factor := OneButton.config.num_gifts_on_screen_factor
+	var min_gifts := floori(OneButton.config.min_gifts_on_screen * factor)
+	var max_gifts := floori( maxi(OneButton.config.max_gifts_on_screen_per_player * player_count, OneButton.config.max_gifts_on_screen_default) * factor )
 	
 	# ensure we're above minimum
 	while count() < min_gifts:

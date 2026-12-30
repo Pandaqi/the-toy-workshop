@@ -38,10 +38,10 @@ static func get_color_for_type(tp:Type) -> Color:
 	return COLORS[Gift.get_frame_for_type(tp)]
 
 func _ready() -> void:
-	AudioManager.pitch_shift(audio_appear)
+	ObgAudioManager.pitch_shift(audio_appear)
 	audio_appear.play()
 	body_entered.connect(_on_body_entered)
-	Global.tween.play_popup_tween(sprite)
+	OneButton.tween.play_popup_tween(sprite)
 	refresh_size()
 
 func _physics_process(_delta:float) -> void:
@@ -61,11 +61,11 @@ func is_type(tp:Type) -> bool:
 	return type == tp
 
 func refresh_size() -> void:
-	var rand := Global.config.gift_size_randomness
-	var base := Global.config.gift_size_base
+	var rand := OneButton.config.gift_size_randomness
+	var base := OneButton.config.gift_size_base
 	
 	radius = randf_range(-1,1) * rand + base
-	if not Global.config.allow_different_gift_sizes: 
+	if not OneButton.config.allow_different_gift_sizes: 
 		radius = base
 	
 	var shape := CircleShape2D.new()
@@ -81,18 +81,18 @@ func kill(good := false) -> void:
 	already_killed = true
 	
 	if good: 
-		AudioManager.pitch_shift(audio_deliver)
+		ObgAudioManager.pitch_shift(audio_deliver)
 		audio_deliver.play()
 	else: 
-		AudioManager.pitch_shift(audio_killed)
+		ObgAudioManager.pitch_shift(audio_killed)
 		audio_killed.play()
 	
 	col_shape_node.set_deferred("disabled", true)
 	
-	var tw := Global.tween.play_popup_tween(sprite)
+	var tw := OneButton.tween.play_popup_tween(sprite)
 	await tw.finished
 	
-	var tw2 := Global.tween.play_fadeout_tween(sprite, 1.0)
+	var tw2 := OneButton.tween.play_fadeout_tween(sprite, 1.0)
 	await tw2.finished
 	
 	queue_free()
@@ -100,5 +100,5 @@ func kill(good := false) -> void:
 
 func _on_body_entered(_body:Node) -> void:
 	if audio_hit.playing: return
-	AudioManager.pitch_shift(audio_hit)
+	ObgAudioManager.pitch_shift(audio_hit)
 	audio_hit.play()

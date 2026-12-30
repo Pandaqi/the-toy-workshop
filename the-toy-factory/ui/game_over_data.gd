@@ -1,4 +1,4 @@
-extends GameOverDataSystem
+extends ObgGameOverData
 class_name GameOverData
 
 var score : int = 0

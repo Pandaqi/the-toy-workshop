@@ -1,4 +1,4 @@
-extends PlayerSystem
+extends ObgPlayerSystem
 class_name Player
 
 var slider : SliderPlayer
