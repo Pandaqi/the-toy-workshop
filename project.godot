@@ -17,7 +17,7 @@ config/icon="uid://c4qi4myoggsv2"
 
 [autoload]
 
-OneButton="*uid://cjblsc7fxuoqg"
+Global="*uid://cjblsc7fxuoqg"
 
 [display]
 
@@ -30,7 +30,7 @@ pointing/emulate_touch_from_mouse=true
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://one-button-framework/localization/obg.de.translation", "res://one-button-framework/localization/obg.en.translation", "res://one-button-framework/localization/obg.es.translation", "res://one-button-framework/localization/obg.fr.translation", "res://one-button-framework/localization/obg.it.translation", "res://one-button-framework/localization/obg.nl.translation", "res://one-button-framework/localization/obg.pt.translation", "res://the-toy-factory/localization/custom.de.translation", "res://the-toy-factory/localization/custom.en.translation", "res://the-toy-factory/localization/custom.es.translation", "res://the-toy-factory/localization/custom.fr.translation", "res://the-toy-factory/localization/custom.it.translation", "res://the-toy-factory/localization/custom.nl.translation", "res://the-toy-factory/localization/custom.pt.translation")
+locale/translations=PackedStringArray("res://pq-obg/localization/obg.de.translation", "res://pq-obg/localization/obg.en.translation", "res://pq-obg/localization/obg.es.translation", "res://pq-obg/localization/obg.fr.translation", "res://pq-obg/localization/obg.it.translation", "res://pq-obg/localization/obg.nl.translation", "res://pq-obg/localization/obg.pt.translation", "res://the-toy-factory/localization/custom.de.translation", "res://the-toy-factory/localization/custom.en.translation", "res://the-toy-factory/localization/custom.es.translation", "res://the-toy-factory/localization/custom.fr.translation", "res://the-toy-factory/localization/custom.it.translation", "res://the-toy-factory/localization/custom.nl.translation", "res://the-toy-factory/localization/custom.pt.translation")
 
 [physics]
 

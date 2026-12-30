@@ -8,8 +8,8 @@ class_name Basket
 @export var label_container : Node2D
 @export var label : Label
 
-var BASKET_HEIGHT := OneButton.config.basket_height
-var GIFT_DELIVERED_TARGET := OneButton.config.basket_num_gifts_target
+var BASKET_HEIGHT := Global.config.basket_height
+var GIFT_DELIVERED_TARGET := Global.config.basket_num_gifts_target
 
 var num_delivered := 0
 var type : Gift.Type

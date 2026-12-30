@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="ObgSettingTab" load_steps=5 format=3 uid="uid://cjf5k7opfchwl"]
+[gd_resource type="Resource" script_class="SettingTab" load_steps=5 format=3 uid="uid://cjf5k7opfchwl"]
 
-[ext_resource type="Script" uid="uid://c7uqyg8sqnc02" path="res://one-button-framework/settings/setting_group.gd" id="1_hy7g7"]
-[ext_resource type="Script" uid="uid://bk8734ulnri1t" path="res://one-button-framework/settings/setting_tab.gd" id="2_1rg1m"]
+[ext_resource type="Script" uid="uid://c7uqyg8sqnc02" path="res://pq-obg/settings/setting_group.gd" id="1_hy7g7"]
+[ext_resource type="Script" uid="uid://bk8734ulnri1t" path="res://pq-obg/settings/setting_tab.gd" id="2_1rg1m"]
 [ext_resource type="Resource" uid="uid://c7wjf6wskrcgl" path="res://the-toy-factory/ui/settings/group_workshop.tres" id="2_acu0l"]
 [ext_resource type="Resource" uid="uid://dy6tur6ycxj4a" path="res://the-toy-factory/ui/settings/group_gifts.tres" id="3_cqkgh"]
 

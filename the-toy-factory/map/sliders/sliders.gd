@@ -5,12 +5,12 @@ class_name Sliders
 var sliders : Array[SliderPlayer]
 var walls : Array[StaticBody2D]
 
-@export var player_data : ObgPlayerData
+@export var player_data : PlayerData
 
 @export var debug := false
 @export var debug_player_count := 6
 
-var NUM_SLIDERS := OneButton.config.num_sliders
+var NUM_SLIDERS := Global.config.num_sliders
 
 # indices of the slider each player commandeers; index = player count
 # expects 13 sliders (+2 edges = indices from 0 to 14)
@@ -36,11 +36,11 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_on_size_changed)
 	_on_size_changed()
 	
-	OneButton.input.buttons_changed.connect(_on_buttons_changed)
+	Global.input.buttons_changed.connect(_on_buttons_changed)
 
 func create_walls() -> void:
 	var dirs := [Vector2.RIGHT, Vector2.LEFT]
-	var disable := not OneButton.config.add_walls
+	var disable := not Global.config.add_walls
 	walls = []
 	for i in range(2):
 		var wall := StaticBody2D.new()		

@@ -9,8 +9,8 @@ var y_dist := 0.0
 @export var audio_snap : AudioStreamPlayer2D
 @export var audio_stretch : AudioStreamPlayer2D
 
-var THICKNESS := OneButton.config.edge_thickness
-var MIN_DIST_FOR_EDGE_BREAK := OneButton.config.edge_dist_break
+var THICKNESS := Global.config.edge_thickness
+var MIN_DIST_FOR_EDGE_BREAK := Global.config.edge_dist_break
 
 func _ready() -> void:
 	var col_shape := RectangleShape2D.new()
@@ -41,7 +41,7 @@ func fit_between(a:SliderPlayer, b:SliderPlayer) -> void:
 	var was_broken := broken
 	broken = y_dist >= get_dist_for_break()
 	if not was_broken and broken:
-		ObgAudioManager.pitch_shift(audio_snap)
+		AudioManager.pitch_shift(audio_snap)
 		audio_snap.play()
 	
 	col_shape_node.disabled = broken
@@ -63,7 +63,7 @@ func _draw() -> void:
 		b.bg_color = Color.DARK_RED
 	
 	if about_to_break and not audio_stretch.playing: 
-		ObgAudioManager.pitch_shift(audio_stretch)
+		AudioManager.pitch_shift(audio_stretch)
 		audio_stretch.play()
 	
 	b.border_color = Color.WHITE
