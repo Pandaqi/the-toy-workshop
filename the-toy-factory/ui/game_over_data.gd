@@ -1,7 +1,6 @@
 extends ObgGameOverData
 class_name GameOverData
 
-var score : int = 0
 var time_played : int = 0
 var gifts_failed : int = 0
 
